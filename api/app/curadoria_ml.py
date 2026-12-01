@@ -1,6 +1,8 @@
 """Links de afiliado do Mercado Livre (etiqueta naan132272), gerados no painel "Gerador de
 produtos recomendados" a partir da busca de cada produto. Chave = termo de busca da curadoria:
 o mesmo produto, em qualquer página, usa o mesmo link."""
+import re
+import unicodedata
 
 LINKS_ML: dict[str, str] = {
     'kit faixas elásticas Acte Sports': 'https://meli.la/1hHFsxW',
@@ -61,3 +63,19 @@ LINKS_ML: dict[str, str] = {
     'Amazfit Bip 5': 'https://www.mercadolivre.com.br/social/naan132272?matt_word=naan132272&matt_tool=15121216&forceInApp=true&ref=BLOzvB%2B2ByT6C1AE1F%2B4U%2FogpgyhCs%2FxpZVeZxlV6hp2yro5Dn6zL29pjJ98eOaavWM18h8AS7WOFngSi0rQVnnZE5zIqqOtKCHJvlAwROc6XfVdO8INSw21iSsmlRroBDqxCZNhNSOwnK%2FOHEtiARe2jAZ%2Fq7qBqgZQ70Hj7%2B8WBURZUUu1lTdsc5A2RfSV3Z%2F%2FTRog3yMZoLNwbHifF3J%2BpTgndxNU4TjGrQZS%2BYSem5Yb0ciblkL7lJjv0xCik7BC%2FyJDVbG3pJeh3gtC00oBjdPK3TUxSyJw2wf%2FOvp9aiDzypAbw2jEGDc4IQVaCjQnwPExqXZHYRUE3nVbOiEmLDFMIOw4kkv8HA2ztbgogC1UyOnMjsxu95nG6%2BKqX2mXpNvrc0vRrphRTk1v9UBrhHZHmt6H340aEX6C66dzWev0TJdfM%2Bi7vRJktvnm1U6ZQdlwfYRCtD3OyBCtbo3rk4%2FV5H0SL8v8C7hoCpl09nlUyXYpiaR1dx7TUBNujGatDZlelyRw8Xw5oWBZ0%2Fc15sGjkWXQnepRtTCqUzKe12QW81GgAL8Jc%2FobR8vEitweBKWrEIiSGAmJZM%2FHuUacS8oShCRP3Rx1kUCWLv5vO9eECfuhdQ%3D%3D',
     'Kindle 11ª geração': 'https://www.mercadolivre.com.br/social/naan132272?matt_word=naan132272&matt_tool=15121216&forceInApp=true&ref=BJ7qkUquIdnzUlkH7QwheHXZUgFLktRNz1ovZpcozz%2FH9uGD7NZ5d%2FmuOj6h3%2FNOlxa%2BzPrqyHmNUaakqp0G480XdDZmC3%2B%2Fk3oIKfJnMWzXi2giCrzn%2BYJK2kbEilzELjpVBZS%2F0JoCWgR6vtbBdtO4VER9TnMAoMMDEHCD%2FBOpaoZFIEYN2BfQ4Pm%2BO4C4JQL9VFpJV0%2Bifa1l9yTSqFnnQkwKOxXeSa5EqF6yE4CkboXdkqSHg9%2FLgdqT77pt91%2FhGFjS8aKi0Xb8Ei3PobLnpGVvkpXGL%2F5ksvrjEefWWWI0CqLF%2Bf%2F%2BT46RNw0SrPbstP5hlQiE5bKpkpKN93Qz15LDFBl25JLuqy%2BCMl9mEakwis8VdYnnACFynV4aUDajk%2FjXg%2B1PbLFeTvX5E04Ug%2FosMbTRSLszuqvMNXnpig46qlzkz7y16GZ9MkM2RawvIZUXkpp7nw1qv4CvMePiGhyL03snQGfiuTHIqXx%2BnCkmk32y8lCn%2BE1hycXg3lMlyYliE5rLx5dPCa7LU7h3XfBHSv1xx4YlTSrGkAdDJ0fGxAjrVhcqsllUlMecYeW4xAdYNz%2Bid6OXpDlnJgyy4EIdY891JWgq3cykRYnQPdtDkzoV4vCSa8KMjpjd88c%3D',
 }
+
+
+# Itens ainda sem link do Gerador: busca do modelo no Mercado Livre com os mesmos parâmetros de
+# rastreio dos links gerados (etiqueta + ferramenta). Um link do Gerador, quando existir, tem prioridade.
+ETIQUETA_ML = "naan132272"
+FERRAMENTA_ML = "15121216"
+
+
+def link_ml_busca(busca: str) -> str:
+    base = unicodedata.normalize("NFKD", busca).encode("ascii", "ignore").decode().lower()
+    slug = re.sub(r"[^a-z0-9.]+", "-", base).strip("-")
+    return f"https://lista.mercadolivre.com.br/{slug}?matt_word={ETIQUETA_ML}&matt_tool={FERRAMENTA_ML}"
+
+
+def link_ml(busca: str) -> str:
+    return LINKS_ML.get(busca) or link_ml_busca(busca)

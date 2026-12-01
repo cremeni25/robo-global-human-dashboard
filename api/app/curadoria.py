@@ -196,16 +196,14 @@ LOJA_ML = "Mercado Livre"
 
 def _aplicar_mercadolivre(db: Session) -> int:
     """Mesmo produto, segunda loja: oferta do Mercado Livre para cada item da curadoria que tem link
-    de afiliado gerado (LINKS_ML, por termo de busca)."""
-    from .curadoria_ml import LINKS_ML
+    de afiliado: o gerado no painel do ML (LINKS_ML) ou, sem ele, a busca do modelo com a etiqueta."""
+    from .curadoria_ml import link_ml
     existentes = {o.external_product_id: o for o in db.scalars(select(Oferta).where(Oferta.platform == PLATAFORMA_ML))}
     usados: set[str] = set()
     criadas = 0
     for slug, lista in CURADORIA.items():
         for n, it in enumerate(lista):
-            link = LINKS_ML.get(it["busca"])
-            if not link:
-                continue
+            link = link_ml(it["busca"])
             ext = f"{slug}:{n}"
             usados.add(ext)
             o = existentes.get(ext)

@@ -43,6 +43,12 @@ def test_curadoria_natacao_e_triathlon(settings):
     from app.models import Oferta
     with client.app.state.sessionmaker() as db:
         assert db.query(Oferta).filter(Oferta.platform == "amazon").count() == 3 * len(CURADORIA)
-        from app.curadoria_ml import LINKS_ML
-        com_link = sum(1 for itens in CURADORIA.values() for it in itens if it["busca"] in LINKS_ML)
+        com_link = sum(len(itens) for itens in CURADORIA.values())
         assert db.query(Oferta).filter(Oferta.platform == "mercadolivre").count() == com_link
+
+
+def test_link_ml_sem_gerador_usa_busca_com_etiqueta():
+    from app.curadoria_ml import LINKS_ML, link_ml
+    assert link_ml("óculos Speedo Vanquisher 2.0") == (
+        "https://lista.mercadolivre.com.br/oculos-speedo-vanquisher-2.0?matt_word=naan132272&matt_tool=15121216")
+    assert link_ml("creatina monohidratada Max Titanium 300g") == LINKS_ML["creatina monohidratada Max Titanium 300g"]

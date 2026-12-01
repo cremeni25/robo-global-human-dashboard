@@ -1,11 +1,14 @@
-# HANDOFF — Robô Global (atualizado em 27/11/2026)
+# HANDOFF — Robô Global (atualizado em 01/12/2026)
 
 ## Pronto e funcionando (no ar)
 - Site só de **natação e triathlon**: 5 temas, 13 dores, 39 produtos (Speedo, Arena, Hammerhead,
   Garmin, Orca, Zone3, Giro, Mormaii, Mizuno, Asics, Max Titanium...). Início → tema → dor, com
   botões de voltar; abre em <0,1 s após a 1ª carga (catálogo guardado no aparelho, `rg_catalogo_v2`).
 - Amazon em todos os 39 produtos (busca do modelo + `tag=roboglobal-20`, sem foto/preço por regra
-  do programa). Mercado Livre em 8 dos 39 (links reaproveitados).
+  do programa). Mercado Livre em 39 de 39: 8 com link do Gerador e 31 com link
+  automático (`link_ml_busca` em `api/app/curadoria_ml.py`), que vai para a busca do modelo e leva
+  `matt_word=naan132272&matt_tool=15121216`, os mesmos parâmetros dos links gerados. O link do
+  Gerador tem prioridade quando existe.
 - Rastreio de cliques por canal (`/r/{id}` + utm_*), painel `/admin` (acesso lembrado no aparelho):
   Geral, Divulgação (links por canal), Páginas de problema, Público (inscritos e feedback), Custo IA.
 - Achados da semana (WhatsApp/e-mail com consentimento LGPD) + `/cancelar`; "Isso te ajudou?".
@@ -13,11 +16,10 @@
 - Ícone próprio, manifesto, prévia de compartilhamento. 44 testes passando (SQLite e PostgreSQL).
 
 ## Em andamento / onde parou
-- **Links do Mercado Livre para 31 produtos novos**: o dono deve gerar em 2 rodadas (16 + 15) no
-  Gerador de links do ML ("Links completos") e colar. Lista na última resposta da sessão anterior e
-  reprodutível: itens de `CURADORIA` cuja `busca` não está em `LINKS_ML`, URL
-  `https://lista.mercadolivre.com.br/<busca-sem-acento-com-hifens>`. Ao receber, adicionar em
-  `api/app/curadoria_ml.py` (chave = `busca`), na MESMA ordem da lista.
+- **Links automáticos do ML (01/12/2026)**: a comissão via `matt_word`/`matt_tool` em página de busca
+  ainda NÃO foi confirmada. Esta sessão não alcança o ML (o proxy bloqueia). Conferir no painel de
+  afiliados do ML se aparecem cliques vindos desses links; se não aparecerem, gerar os 31 no Gerador e
+  colocar em `LINKS_ML` (chave = `busca`).
 - **API do Mercado Livre (preço/foto/frete)**: bloqueada — DevCenter diz "No tenés permiso para crear
   aplicaciones". Dono vai pedir liberação à OpenPlatform (texto já fornecido).
 - **Produtos digitais (Hotmart/Eduzz/Monetizze)**: dono quer escolha 100% automática. Em 27/11/2026
@@ -31,7 +33,7 @@
 
 ## Próximos passos (prioridade)
 0. Receber a tabela de afiliações da Hotmart (Claude in Chrome) e cadastrar os produtos no site.
-1. Receber e cadastrar os 31 links do ML; publicar e conferir.
+1. Publicar os links automáticos do ML (merge no `main`) e conferir os cliques no painel de afiliados do ML.
 2. Roteiro semanal da social media focado em natação/triathlon (links com utm por canal; "#publi").
 3. Produtos digitais de natação/triathlon/psicologia do esporte (afiliação + postbacks Eduzz/Monetizze).
 4. Calendário de provas e calculadoras (ritmo/100 m, conversão piscina 25/50 m) — motor de retorno.
