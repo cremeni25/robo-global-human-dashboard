@@ -37,7 +37,7 @@
   não podem ser abertos daqui.
 
 ## Próximos passos (prioridade)
-0. Publicar (merge no `main`); confirmar "Compra aprovada" no webhook da Hotmart.
+0. (Feito em 01/12/2026: PR #27 publicado; no ar 39/39 produtos com ML e 4 cursos/e-books da Hotmart.) Acompanhar os cliques no painel do ML e as primeiras vendas.
 1. Publicar os links automáticos do ML (merge no `main`) e conferir os cliques no painel de afiliados do ML.
 2. Roteiro semanal da social media focado em natação/triathlon (links com utm por canal; "#publi").
 3. Produtos digitais de natação/triathlon/psicologia do esporte (afiliação + postbacks Eduzz/Monetizze).
