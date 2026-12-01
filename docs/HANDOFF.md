@@ -29,14 +29,15 @@
   aplicaciones". Dono vai pedir liberação à OpenPlatform (texto já fornecido).
 - **Hotmart**: hotlinks da conta "CI" lidos dos prints do dono; o destino de cada um foi conferido
   (Corrida de rua = `O108699514X`, por eliminação, porque a página `*.hotmart.host` não abriu daqui).
-  Falta apontar o webhook da Hotmart para `https://api.roboglobal.com.br/webhooks/hotmart`
-  (hoje ele vai para o core-v1). Eduzz/Monetizze: ligar o postback quando houver o 1º produto.
+  Webhook "Robo Global Core V1" apontado para `https://api.roboglobal.com.br/webhooks/hotmart`
+  (01/12/2026, pelo dono). Em 15:36 UTC chegaram 4 avisos (cancelada, expirada, chargeback,
+  reembolso), aceitos com o token. Nenhum "Compra aprovada" chegou: conferir se o evento está marcado. Eduzz/Monetizze: ligar o postback quando houver o 1º produto.
 - Rede da sessão: liberados go.hotmart.com, hotmart.com, pay.hotmart.com, lista/www.mercadolivre.com.br
   e drive.google.com. O ML responde a robôs com uma verificação de conta, então os links automáticos
   não podem ser abertos daqui.
 
 ## Próximos passos (prioridade)
-0. Publicar (merge no `main`) e apontar o webhook da Hotmart para a API nova.
+0. Publicar (merge no `main`); confirmar "Compra aprovada" no webhook da Hotmart.
 1. Publicar os links automáticos do ML (merge no `main`) e conferir os cliques no painel de afiliados do ML.
 2. Roteiro semanal da social media focado em natação/triathlon (links com utm por canal; "#publi").
 3. Produtos digitais de natação/triathlon/psicologia do esporte (afiliação + postbacks Eduzz/Monetizze).
