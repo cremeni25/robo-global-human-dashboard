@@ -5,15 +5,16 @@ import { aoAtualizar, carregarProblema, catalogoImediato } from "../problemas";
 import type { Problema as P } from "../problemas";
 import { compartilhar, lembrarTema, linkSaida, tituloOferta } from "../rastreio";
 import Achados from "../components/Achados";
+import CartaoCurso from "../components/CartaoCurso";
 import Ajudou from "../components/Ajudou";
 
 const copy = {
-  pt: { consider: "Antes de escolher", picks: "Três boas opções", go: "Ver na loja", share: "Compartilhar", back: "Ver outros problemas", voltar: "Voltar para",
-    loading: "Carregando…", missing: "Esta página não está disponível no momento.", error: "Não foi possível carregar agora.", store: "Vendido e entregue por", amazon: "Ver preço na Amazon", onAmazon: "Disponível na Amazon.com.br", na: "Ver na", ambas: "Disponível na Amazon e no Mercado Livre", lojas: "Compare o preço nas duas lojas:", aprender: "Para aprender mais", conteudo: "Conhecer o conteúdo", por: "por", hotmart: "Na Hotmart" },
-  en: { consider: "Before you choose", picks: "Three good options", go: "View in store", share: "Share", back: "See other problems", voltar: "Back to",
-    loading: "Loading…", missing: "This page isn't available right now.", error: "We couldn't load this right now.", store: "Sold and shipped by", amazon: "See price on Amazon", onAmazon: "Available on Amazon.com.br", na: "View on", ambas: "Available on Amazon and Mercado Livre", lojas: "Compare the price at both stores:", aprender: "To learn more", conteudo: "See the content", por: "by", hotmart: "On Hotmart" },
-  es: { consider: "Antes de elegir", picks: "Tres buenas opciones", go: "Ver en la tienda", share: "Compartir", back: "Ver otros problemas", voltar: "Volver a",
-    loading: "Cargando…", missing: "Esta página no está disponible en este momento.", error: "No pudimos cargar ahora.", store: "Vendido y enviado por", amazon: "Ver precio en Amazon", onAmazon: "Disponible en Amazon.com.br", na: "Ver en", ambas: "Disponible en Amazon y Mercado Livre", lojas: "Compara el precio en las dos tiendas:", aprender: "Para aprender más", conteudo: "Conocer el contenido", por: "por", hotmart: "En Hotmart" },
+  pt: { consider: "Antes de escolher", picks: "🛒 Equipamentos: três boas opções", go: "Ver na loja", share: "Compartilhar", back: "Ver outros problemas", voltar: "Voltar para",
+    loading: "Carregando…", missing: "Esta página não está disponível no momento.", error: "Não foi possível carregar agora.", store: "Vendido e entregue por", amazon: "Ver preço na Amazon", onAmazon: "Disponível na Amazon.com.br", na: "Ver na", ambas: "Disponível na Amazon e no Mercado Livre", lojas: "Compare o preço nas duas lojas:", aprender: "🎓 Cursos e e-books sobre o tema", conteudo: "Conhecer o conteúdo", por: "por", hotmart: "Na Hotmart" },
+  en: { consider: "Before you choose", picks: "🛒 Gear: three good options", go: "View in store", share: "Share", back: "See other problems", voltar: "Back to",
+    loading: "Loading…", missing: "This page isn't available right now.", error: "We couldn't load this right now.", store: "Sold and shipped by", amazon: "See price on Amazon", onAmazon: "Available on Amazon.com.br", na: "View on", ambas: "Available on Amazon and Mercado Livre", lojas: "Compare the price at both stores:", aprender: "🎓 Courses and e-books on this topic", conteudo: "See the content", por: "by", hotmart: "On Hotmart" },
+  es: { consider: "Antes de elegir", picks: "🛒 Equipos: tres buenas opciones", go: "Ver en la tienda", share: "Compartir", back: "Ver otros problemas", voltar: "Volver a",
+    loading: "Cargando…", missing: "Esta página no está disponible en este momento.", error: "No pudimos cargar ahora.", store: "Vendido y enviado por", amazon: "Ver precio en Amazon", onAmazon: "Disponible en Amazon.com.br", na: "Ver en", ambas: "Disponible en Amazon y Mercado Livre", lojas: "Compara el precio en las dos tiendas:", aprender: "🎓 Cursos y e-books sobre el tema", conteudo: "Conocer el contenido", por: "por", hotmart: "En Hotmart" },
 };
 const locais = { pt: "pt-BR", en: "en-US", es: "es-ES" } as const;
 
@@ -71,15 +72,7 @@ export default function Problema() {
       </section>
       {(p.aprender?.length ?? 0) > 0 && <section className="rg-aprender" aria-labelledby="aprender">
         <header className="rg-escolhas-head"><h2 id="aprender">{t.aprender}</h2></header>
-        <div className="rg-escolhas">{p.aprender!.map(a =>
-          <article className="rg-escolha" key={a.id}>
-            <span className="rg-nivel">{a.tipo[lang]}</span>
-            <h3 className="rg-escolha-titulo">{a.titulo}</h3>
-            {a.autor && <small className="rg-loja">{t.por} {a.autor}</small>}
-            <p className="rg-motivo">{a.motivo[lang]}</p>
-            <small className="rg-loja">{t.hotmart}</small>
-            <a className="rg-retry rg-escolha-go" href={linkSaida(a.url)} target="_blank" rel="noopener noreferrer sponsored">{t.conteudo} ↗</a>
-          </article>)}
+        <div className="rg-escolhas">{p.aprender!.map(a => <CartaoCurso key={a.id} a={a} lang={lang} />)}
         </div>
       </section>}
       <Ajudou pagina={p.slug} />

@@ -21,6 +21,11 @@
   A seção "Para aprender mais" fica nas 3 dores com curso (natacao-basico, aguas-abertas,
   corrida-triathlon) e, desde 01/12, também na página inicial com os 4 cursos (`cursosDe` junta
   todos, sem repetir). Pedido do dono: "não localizei nada de Hotmart no site".
+- **Dois tipos de item, com nomes fixos (01/12/2026, pedido do dono)**: **🛒 Equipamentos** (físicos,
+  Amazon/Mercado Livre) e **🎓 Cursos e e-books** (digitais, acesso online pela Hotmart, sem frete).
+  Menu: Equipamentos · Cursos e e-books · Sobre. Início com os dois atalhos; página `/cursos`;
+  nas dores: "🛒 Equipamentos: três boas opções" e "🎓 Cursos e e-books sobre o tema".
+  Cartão único de curso em `web/src/components/CartaoCurso.tsx` (📘 e-book / 🎓 curso).
 
 ## Em andamento / onde parou
 - **API do Mercado Livre (preço/foto/frete)**: pedido ENVIADO em 01/12/2026 pelo formulário oficial
