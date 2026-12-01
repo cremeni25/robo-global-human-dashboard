@@ -237,6 +237,7 @@ def _resumo(tema: dict, p: dict, n: int) -> dict[str, Any]:
 
 
 def montar(db: Session, s: Settings) -> dict[str, Any]:
+    from .curadoria_digital import para_pagina
     from .routers.public import _oferta
     fixas = escolhas_fixas(db)
     temas, detalhes = [], {}
@@ -249,7 +250,8 @@ def montar(db: Session, s: Settings) -> dict[str, Any]:
             escolhas = [{"nivel": {k: NIVEIS[i][k] for k in ("chave", "pt", "en", "es")}, "motivo": _motivo(o, i),
                          "oferta": _oferta(o), "lojas": _lojas(db, o)} for i, o in enumerate(ofertas)]
             detalhes[p["slug"]] = {**_resumo(tema, p, len(ofertas)), "considerar": p["considerar"],
-                                   "tema_titulo": tema["titulo"], "tema_icone": tema["icone"], "escolhas": escolhas}
+                                   "tema_titulo": tema["titulo"], "tema_icone": tema["icone"], "escolhas": escolhas,
+                                   "aprender": para_pagina(db, p["slug"])}
             itens.append(_resumo(tema, p, len(ofertas)))
         if itens:
             temas.append({"slug": tema["slug"], "titulo": tema["titulo"], "icone": tema["icone"], "problemas": itens})

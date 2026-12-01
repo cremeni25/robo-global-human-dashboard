@@ -43,6 +43,31 @@ def test_curadoria_natacao_e_triathlon(settings):
     from app.models import Oferta
     with client.app.state.sessionmaker() as db:
         assert db.query(Oferta).filter(Oferta.platform == "amazon").count() == 3 * len(CURADORIA)
-        from app.curadoria_ml import LINKS_ML
-        com_link = sum(1 for itens in CURADORIA.values() for it in itens if it["busca"] in LINKS_ML)
+        com_link = sum(len(itens) for itens in CURADORIA.values())
         assert db.query(Oferta).filter(Oferta.platform == "mercadolivre").count() == com_link
+
+
+def test_link_ml_sem_gerador_usa_busca_com_etiqueta():
+    from app.curadoria_ml import LINKS_ML, link_ml
+    assert link_ml("óculos Speedo Vanquisher 2.0") == (
+        "https://lista.mercadolivre.com.br/oculos-speedo-vanquisher-2.0?matt_word=naan132272&matt_tool=15121216")
+    assert link_ml("creatina monohidratada Max Titanium 300g") == LINKS_ML["creatina monohidratada Max Titanium 300g"]
+
+
+def test_cursos_e_ebooks_hotmart_nas_paginas(settings):
+    settings.amazon_tag = "roboglobal-20"
+    settings.lojas_confiaveis = []
+    client = TestClient(create_app(settings, start_scheduler=False), follow_redirects=False)
+    aguas = client.get("/public/problemas/aguas-abertas").json()["data"]["aprender"]
+    assert [a["titulo"] for a in aguas] == ["Guia prático da maratona aquática — Vol. 1"]
+    assert len(client.get("/public/problemas/corrida-triathlon").json()["data"]["aprender"]) == 2
+    assert client.get("/public/problemas/oculos-natacao").json()["data"]["aprender"] == []
+    # saída rastreada: hotlink da conta + id do clique no sck (volta no webhook de venda)
+    r = client.get(aguas[0]["url"])
+    assert r.status_code in (302, 307)
+    assert r.headers["location"].startswith("https://go.hotmart.com/H108699506S?sck=")
+    from app.curadoria_digital import DIGITAIS
+    from app.models import Oferta
+    with client.app.state.sessionmaker() as db:
+        total = sum(len(v) for v in DIGITAIS.values())
+        assert db.query(Oferta).filter(Oferta.platform == "hotmart", Oferta.active.is_(True)).count() == total

@@ -7,7 +7,8 @@ export type ProblemaResumo = { slug: string; titulo: Txt; curto?: Txt; resumo: T
 export type Tema = { slug: string; titulo: Txt; icone: string; problemas: ProblemaResumo[] };
 export type Loja = { loja: string; url: string };
 export type Escolha = { nivel: { chave: string } & Txt; motivo: Txt; oferta: Produto; lojas?: Loja[] };
-export type Problema = ProblemaResumo & { considerar: Txt[]; tema_titulo: Txt; tema_icone: string; escolhas: Escolha[] };
+export type Aprender = { id: string; titulo: string; autor: string; tipo: Txt; motivo: Txt; url: string };
+export type Problema = ProblemaResumo & { considerar: Txt[]; tema_titulo: Txt; tema_icone: string; escolhas: Escolha[]; aprender?: Aprender[] };
 type Catalogo = { temas: Tema[]; detalhes: Record<string, Problema> };
 
 // O catálogo inteiro (poucos KB) é carregado uma vez e guardado no aparelho:
