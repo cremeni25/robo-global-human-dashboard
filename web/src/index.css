@@ -203,3 +203,4 @@
 .rg-cancelar input{flex:1 1 260px;min-height:48px;border-radius:12px;border:1px solid #cfdcd9;padding:0 14px;font:500 16px DM Sans,sans-serif}
 
 .rg-aprender { margin-top: 2.5rem; }
+.rg-aprender-lead { margin: -0.5rem 0 1rem; opacity: .8; }

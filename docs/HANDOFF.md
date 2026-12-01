@@ -18,7 +18,9 @@
 - **Correção 01/12/2026 (catálogo guardado)**: quem já tinha visitado via a cópia antiga do
   catálogo (sem a Hotmart) e a tela não se atualizava. Agora a chave é `rg_catalogo_v3` (a v2 é
   apagada) e as telas se redesenham quando chega a versão nova (`aoAtualizar` em `web/src/problemas.ts`).
-  A seção "Para aprender mais" só existe em 3 dores: natacao-basico, aguas-abertas e corrida-triathlon.
+  A seção "Para aprender mais" fica nas 3 dores com curso (natacao-basico, aguas-abertas,
+  corrida-triathlon) e, desde 01/12, também na página inicial com os 4 cursos (`cursosDe` junta
+  todos, sem repetir). Pedido do dono: "não localizei nada de Hotmart no site".
 
 ## Em andamento / onde parou
 - **API do Mercado Livre (preço/foto/frete)**: pedido ENVIADO em 01/12/2026 pelo formulário oficial

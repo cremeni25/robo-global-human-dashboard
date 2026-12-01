@@ -88,3 +88,16 @@ export async function carregarProblema(slug: string, _signal?: AbortSignal): Pro
   const novo = await atualizar().catch(() => c); // página recém-criada: confere a versão mais nova
   return novo.detalhes[slug] || null;
 }
+
+/** Todos os cursos/e-books ("Para aprender mais"), sem repetição, na ordem das dores. */
+export function cursosDe(c: Catalogo | null): Aprender[] {
+  if (!c) return [];
+  const vistos = new Set<string>(); const lista: Aprender[] = [];
+  for (const p of Object.values(c.detalhes)) for (const a of p.aprender || [])
+    if (!vistos.has(a.url)) { vistos.add(a.url); lista.push(a); }
+  return lista;
+}
+
+export async function carregarCursos(): Promise<Aprender[]> {
+  return cursosDe(await catalogo());
+}
