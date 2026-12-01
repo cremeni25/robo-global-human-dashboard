@@ -26,7 +26,7 @@
   afiliados do ML se aparecem cliques vindos desses links; se não aparecerem, gerar os 31 no Gerador e
   colocar em `LINKS_ML` (chave = `busca`).
 - **API do Mercado Livre (preço/foto/frete)**: bloqueada — DevCenter diz "No tenés permiso para crear
-  aplicaciones". Dono vai pedir liberação à OpenPlatform (texto já fornecido).
+  aplicaciones". Pedido pelo formulário oficial https://forms.gle/2Q39SStHLJNQLjuK9 (até 10 dias); texto em docs/pedido-openplatform-ml.md.
 - **Hotmart**: hotlinks da conta "CI" lidos dos prints do dono; o destino de cada um foi conferido
   (Corrida de rua = `O108699514X`, por eliminação, porque a página `*.hotmart.host` não abriu daqui).
   Webhook "Robo Global Core V1" apontado para `https://api.roboglobal.com.br/webhooks/hotmart`

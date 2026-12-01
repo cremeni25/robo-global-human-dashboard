@@ -1,5 +1,9 @@
 # Pedido de liberação — OpenPlatform / DevCenter do Mercado Livre
 
+Canal oficial (documentação do ML, "Crie uma aplicação no Mercado Livre", atualizada em 30/11/2026):
+formulário de solicitação https://forms.gle/2Q39SStHLJNQLjuK9. Análise em até 10 dias; depois de
+aprovada, o DevCenter libera a criação da aplicação. Não há "Fale conosco".
+
 Assunto: Solicitação de permissão para criar aplicação no DevCenter (afiliado)
 
 Olá, equipe OpenPlatform.
