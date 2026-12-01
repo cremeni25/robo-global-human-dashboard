@@ -7,9 +7,12 @@ mais completa) de marcas conhecidas → compra na loja parceira. Receita = comis
 Site: https://www.roboglobal.com.br · API: https://api.roboglobal.com.br · Painel: /admin
 
 ## Como funciona
-- Curadoria fixa em código: `api/app/curadoria.py` (produtos, motivos PT/EN/ES, busca na Amazon com
-  `tag=roboglobal-20`) e `api/app/curadoria_ml.py` (links do Mercado Livre por termo de busca, etiqueta
-  `naan132272`, gerados pelo dono no "Gerador de links" do ML). Aplicada na inicialização (idempotente).
+- Curadoria fixa em código, aplicada na inicialização (idempotente):
+  - `api/app/curadoria.py`: produtos, motivos PT/EN/ES, busca na Amazon com `tag=roboglobal-20`.
+  - `api/app/curadoria_ml.py`: Mercado Livre, etiqueta `naan132272`. O link do Gerador (`LINKS_ML`)
+    tem prioridade; sem ele, o link vai para a busca com `matt_word`/`matt_tool` (`link_ml_busca`).
+  - `api/app/curadoria_digital.py`: cursos e e-books da Hotmart ("Para aprender mais"); saída com
+    `sck=<id do clique>`, que volta no webhook `/webhooks/hotmart` e liga a venda ao clique.
 - Temas e textos das dores: `api/app/problemas.py` (TEMAS, CURTOS). Páginas ficam prontas na memória.
 - Todo clique passa por `/r/{id}` (registra canal utm_* e redireciona).
 - Público: `/public/catalogo` (tudo de uma vez; o site guarda no aparelho), inscrições nos achados da
