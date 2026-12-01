@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
-import { carregarProblema, catalogoImediato } from "../problemas";
+import { aoAtualizar, carregarProblema, catalogoImediato } from "../problemas";
 import type { Problema as P } from "../problemas";
 import { compartilhar, lembrarTema, linkSaida, tituloOferta } from "../rastreio";
 import Achados from "../components/Achados";
@@ -25,7 +25,8 @@ export default function Problema() {
     const c = new AbortController();
     setP(catalogoImediato()?.detalhes[slug]); setErro(false);
     carregarProblema(slug, c.signal).then(setP).catch(() => { if (!c.signal.aborted) setErro(true); });
-    return () => c.abort();
+    const sair = aoAtualizar(n => { if (n.detalhes[slug]) setP(n.detalhes[slug]); });
+    return () => { c.abort(); sair(); };
   }, [slug]);
   useEffect(() => { if (p) lembrarTema(p.tema); }, [p]);
   useEffect(() => { if (p) document.title = p.titulo[lang] + " · Robô Global"; return () => { document.title = "Robô Global · Natação e triathlon"; }; }, [p, lang]);

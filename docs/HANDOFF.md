@@ -15,13 +15,16 @@
 - Rastreio de cliques por canal (`/r/{id}` + utm_*), painel `/admin`, achados da semana (LGPD) +
   `/cancelar`, "Isso te ajudou?", página Sobre, ícone/manifesto. 46 testes passando.
 
+- **Correção 01/12/2026 (catálogo guardado)**: quem já tinha visitado via a cópia antiga do
+  catálogo (sem a Hotmart) e a tela não se atualizava. Agora a chave é `rg_catalogo_v3` (a v2 é
+  apagada) e as telas se redesenham quando chega a versão nova (`aoAtualizar` em `web/src/problemas.ts`).
+  A seção "Para aprender mais" só existe em 3 dores: natacao-basico, aguas-abertas e corrida-triathlon.
+
 ## Em andamento / onde parou
 - **API do Mercado Livre (preço/foto/frete)**: pedido ENVIADO em 01/12/2026 pelo formulário oficial
   (https://forms.gle/2Q39SStHLJNQLjuK9): usuário NAAN132272, uso pessoal, somente leitura, redirect
   `https://api.roboglobal.com.br/integracoes/mercadolivre/callback`. Resposta em até 10 dias; a app
   aparece em developers.mercadolivre.com.br/devcenter. Texto do pedido: `docs/pedido-openplatform-ml.md`.
-- **Branch `claude/loving-cannon-vbaso9`** tem 4+ commits só de docs ainda fora do `main`
-  (HANDOFF, CLAUDE.md, pedido ao ML). Não mudam o site; entram no próximo merge.
 
 ## Próximos passos (prioridade)
 1. Conferir no painel de afiliados do ML se os cliques dos 31 links automáticos aparecem. Se não

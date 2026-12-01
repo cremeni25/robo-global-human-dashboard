@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
-import { carregarTemas, catalogoImediato } from "../problemas";
+import { aoAtualizar, carregarTemas, catalogoImediato } from "../problemas";
 import type { Tema } from "../problemas";
 import Achados from "../components/Achados";
 import { ultimoTema } from "../rastreio";
@@ -25,7 +25,8 @@ export default function Home() {
   useEffect(() => {
     const c = new AbortController();
     carregarTemas(c.signal).then(setTemas).catch(() => { if (!c.signal.aborted) setErro(true); });
-    return () => c.abort();
+    const sair = aoAtualizar(n => setTemas(n.temas));
+    return () => { c.abort(); sair(); };
   }, []);
 
   const ultimo = temas?.find(x => x.slug === ultimoTema());

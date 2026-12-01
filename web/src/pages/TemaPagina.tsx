@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
-import { carregarTemas, catalogoImediato } from "../problemas";
+import { aoAtualizar, carregarTemas, catalogoImediato } from "../problemas";
 import type { Tema } from "../problemas";
 import Achados from "../components/Achados";
 import { lembrarTema } from "../rastreio";
@@ -19,7 +19,8 @@ export default function TemaPagina() {
   useEffect(() => {
     const c = new AbortController();
     carregarTemas(c.signal).then(setTemas).catch(() => { if (!c.signal.aborted) setErro(true); });
-    return () => c.abort();
+    const sair = aoAtualizar(n => setTemas(n.temas));
+    return () => { c.abort(); sair(); };
   }, []);
   const tema = temas?.find(x => x.slug === slug);
   useEffect(() => { if (tema) lembrarTema(tema.slug); }, [tema]);
