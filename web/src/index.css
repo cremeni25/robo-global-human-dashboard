@@ -203,3 +203,13 @@
 .rg-cancelar input{flex:1 1 260px;min-height:48px;border-radius:12px;border:1px solid #cfdcd9;padding:0 14px;font:500 16px DM Sans,sans-serif}
 
 .rg-aprender { margin-top: 2.5rem; }
+
+/* Dois tipos de item: equipamentos (lojas) e cursos/e-books (Hotmart) */
+.rg-tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px;max-width:760px}
+.rg-tipo{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-radius:14px;border:1px solid #8de9d055;background:#ffffff12;color:#e6fff7;text-decoration:none}
+.rg-tipo strong{font-size:1.1rem}
+.rg-tipo span{font-size:.92rem;opacity:.85}
+.rg-tipo:hover,.rg-tipo:focus-visible{background:#8de9d0;color:#0a252c}
+.rg-tipo-head{margin:0 0 14px;scroll-margin-top:80px}
+.rg-tipo-head h2{margin:0 0 4px}
+.rg-tipo-head p{margin:0;opacity:.75}
