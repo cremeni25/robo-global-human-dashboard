@@ -1,80 +1,74 @@
 # HANDOFF — Robô Global (atualizado em 01/12/2026)
 
 ## Pronto e funcionando (no ar)
-- Site só de **natação e triathlon**: 5 temas, 13 dores, 39 produtos (Speedo, Arena, Hammerhead,
-  Garmin, Orca, Zone3, Giro, Mormaii, Mizuno, Asics, Max Titanium...). Início → tema → dor, com
-  botões de voltar; abre em <0,1 s após a 1ª carga (catálogo guardado no aparelho, `rg_catalogo_v2`).
-- Amazon em todos os 39 produtos (busca do modelo + `tag=roboglobal-20`, sem foto/preço por regra
-  do programa). Mercado Livre em 39 de 39: 8 com link do Gerador e 31 com link
-  automático (`link_ml_busca` em `api/app/curadoria_ml.py`), que vai para a busca do modelo e leva
-  `matt_word=naan132272&matt_tool=15121216`, os mesmos parâmetros dos links gerados. O link do
-  Gerador tem prioridade quando existe.
-- Rastreio de cliques por canal (`/r/{id}` + utm_*), painel `/admin` (acesso lembrado no aparelho):
-  Geral, Divulgação (links por canal), Páginas de problema, Público (inscritos e feedback), Custo IA.
-- **Cursos e e-books da Hotmart** (01/12/2026): seção "Para aprender mais" nas páginas, em
-  `api/app/curadoria_digital.py`. São 4 afiliações confirmadas: Primeiros Nados (natacao-basico),
-  Guia da maratona aquática (aguas-abertas), Os segredos do corredor de sucesso e Corrida de rua
-  (corrida-triathlon). A saída passa por `/r/{id}` com `sck=<id do clique>`, que volta no webhook.
-  Natflix Fitness também está afiliado, mas fica fora do site (fora do nicho).
-- Achados da semana (WhatsApp/e-mail com consentimento LGPD) + `/cancelar`; "Isso te ajudou?".
-- Página Sobre com Cremeni e AGP Intelligence; rodapé "Uma iniciativa Cremeni" + aviso Amazon.
-- Ícone próprio, manifesto, prévia de compartilhamento. 44 testes passando (SQLite e PostgreSQL).
+- Site só de **natação e triathlon**: 5 temas, 13 dores, 39 produtos de marcas conhecidas. Início →
+  tema → dor; abre em <0,1 s após a 1ª carga (catálogo guardado no aparelho, `rg_catalogo_v2`).
+- **Amazon** nos 39 produtos (busca do modelo + `tag=roboglobal-20`, sem foto/preço por regra do programa).
+- **Mercado Livre** nos 39 produtos: 8 com link do Gerador e 31 com link automático para a busca, com
+  `matt_word=naan132272&matt_tool=15121216` (publicado em 01/12/2026, PR #27).
+- **Hotmart**: seção "Para aprender mais" com 4 afiliações (conta "CI"):
+  Primeiros Nados `B108699498G` (natacao-basico), Guia da maratona aquática `H108699506S`
+  (aguas-abertas), Os segredos do corredor de sucesso `B108699484F` e Corrida de rua `O108699514X`
+  (corrida-triathlon). Saída por `/r/{id}` com `sck`; testada no ar (302 para go.hotmart.com).
+- **Webhook Hotmart** "Robo Global Core V1" → `https://api.roboglobal.com.br/webhooks/hotmart`
+  (todos os 5 produtos, 6 eventos). O teste da Hotmart chegou (200) e foi validado pelo hottok.
+- Rastreio de cliques por canal (`/r/{id}` + utm_*), painel `/admin`, achados da semana (LGPD) +
+  `/cancelar`, "Isso te ajudou?", página Sobre, ícone/manifesto. 46 testes passando.
 
 ## Em andamento / onde parou
-- **Links automáticos do ML (01/12/2026)**: a comissão via `matt_word`/`matt_tool` em página de busca
-  ainda NÃO foi confirmada. Esta sessão não alcança o ML (o proxy bloqueia). Conferir no painel de
-  afiliados do ML se aparecem cliques vindos desses links; se não aparecerem, gerar os 31 no Gerador e
-  colocar em `LINKS_ML` (chave = `busca`).
-- **API do Mercado Livre (preço/foto/frete)**: bloqueada — DevCenter diz "No tenés permiso para crear
-  aplicaciones". Dono vai pedir liberação à OpenPlatform (texto já fornecido).
-- **Hotmart**: hotlinks da conta "CI" lidos dos prints do dono; o destino de cada um foi conferido
-  (Corrida de rua = `O108699514X`, por eliminação, porque a página `*.hotmart.host` não abriu daqui).
-  Webhook "Robo Global Core V1" apontado para `https://api.roboglobal.com.br/webhooks/hotmart`
-  (01/12/2026, pelo dono). Em 15:36 UTC chegaram 4 avisos (cancelada, expirada, chargeback,
-  reembolso), aceitos com o token. Nenhum "Compra aprovada" chegou: conferir se o evento está marcado. Eduzz/Monetizze: ligar o postback quando houver o 1º produto.
-- Rede da sessão: liberados go.hotmart.com, hotmart.com, pay.hotmart.com, lista/www.mercadolivre.com.br
-  e drive.google.com. O ML responde a robôs com uma verificação de conta, então os links automáticos
-  não podem ser abertos daqui.
+- **API do Mercado Livre (preço/foto/frete)**: pedido ENVIADO em 01/12/2026 pelo formulário oficial
+  (https://forms.gle/2Q39SStHLJNQLjuK9): usuário NAAN132272, uso pessoal, somente leitura, redirect
+  `https://api.roboglobal.com.br/integracoes/mercadolivre/callback`. Resposta em até 10 dias; a app
+  aparece em developers.mercadolivre.com.br/devcenter. Texto do pedido: `docs/pedido-openplatform-ml.md`.
+- **Branch `claude/loving-cannon-vbaso9`** tem 4+ commits só de docs ainda fora do `main`
+  (HANDOFF, CLAUDE.md, pedido ao ML). Não mudam o site; entram no próximo merge.
 
 ## Próximos passos (prioridade)
-0. Publicar (merge no `main`); confirmar "Compra aprovada" no webhook da Hotmart.
-1. Publicar os links automáticos do ML (merge no `main`) e conferir os cliques no painel de afiliados do ML.
-2. Roteiro semanal da social media focado em natação/triathlon (links com utm por canal; "#publi").
-3. Produtos digitais de natação/triathlon/psicologia do esporte (afiliação + postbacks Eduzz/Monetizze).
-4. Calendário de provas e calculadoras (ritmo/100 m, conversão piscina 25/50 m) — motor de retorno.
-5. Quando ML liberar API / Amazon liberar após vendas: preço, foto, "menor preço 30 dias", alertas,
-   comparação entre lojas; cupons do ML no site.
+1. Conferir no painel de afiliados do ML se os cliques dos 31 links automáticos aparecem. Se não
+   aparecerem, gerar os links no Gerador e colocar em `LINKS_ML` (chave = `busca`).
+2. Quando o ML aprovar a app: criar a rota `/integracoes/mercadolivre/callback` (OAuth), guardar o
+   token no Render e mostrar preço, foto e frete nos produtos do ML.
+3. Roteiro semanal da social media focado em natação/triathlon (links com utm por canal; "#publi").
+4. Mais produtos digitais do nicho (Hotmart: basta afiliar e adicionar em `DIGITAIS`; Eduzz/Monetizze:
+   ligar o postback quando houver o 1º produto).
+5. Calendário de provas e calculadoras (ritmo/100 m, piscina 25/50 m).
+6. Amazon: preço e foto depois de 3 vendas em 180 dias (contagem desde 23/11/2026).
 
 ## Decisões e motivos
-- Nicho único esporte (natação+triathlon): público apaixonado, compra recorrente, autoridade Cremeni/AGP.
-- Curadoria manual em vez de catálogo automático: a seleção por palavra-chave trazia itens absurdos
-  (cara de golpe). Lojas da Admitad (estrangeiras/desconhecidas) fora do site.
-- Links para a BUSCA do modelo (não anúncio): nunca quebram; outras compras na sessão também comissionam.
-- Importação dos catálogos das redes desligada (`IMPORTAR_CATALOGOS=0`): deixava o banco lento.
-- Sem página sobre comissão (escolha do dono); só a linha obrigatória no rodapé.
-- Carraro e Geekbuying descartados (não agregam / pouco conhecidos no Brasil).
+- Nicho único (natação + triathlon): público apaixonado, compra recorrente, autoridade Cremeni/AGP.
+- Curadoria manual: a seleção automática por palavra-chave trazia itens absurdos (cara de golpe).
+- Links para a BUSCA do modelo: nunca quebram; outras compras na sessão também comissionam.
+- ML automático em vez de esperar o Gerador: o dono não tem como gerar 31 links pelo celular.
+- Natflix Fitness fora do site: afiliado, mas fora do nicho (treino feminino em casa).
+- Textos dos cursos só com o que foi verificado (páginas da Hotmart); sem promessa.
+- Hotmart na conta "CI" já existente (decisão do dono, 27/11/2026).
+- Webhook não volta venda de reembolsada para aprovada (o teste da Hotmart repete sempre a mesma venda
+  fictícia `HP16015479281022`, por isso só aparecem 4 dos 6 avisos de teste).
+- Importação de catálogos desligada (`IMPORTAR_CATALOGOS=0`): deixava o banco lento.
 
 ## Problemas conhecidos e tentativas
-- Amazon: sem preço/foto até haver vendas (API oficial). Conta precisa de 3 vendas em 180 dias (desde 23/11/2026).
-- ML DevCenter sem permissão (ver acima). Não consigo abrir meli.la/ML/imagens das lojas pelo ambiente
-  da sessão (proxy) — o dono confere no celular.
+- Comissão dos links automáticos do ML não confirmada: o ML mostra verificação de conta a robôs.
+- Páginas `*.hotmart.host` (Valdir, Corrida de rua) não abrem daqui. `O108699514X` = Corrida de rua
+  por eliminação; descrições desses dois são genéricas.
 - Token Awin retorna 401 (Awin sem uso no foco atual).
 - Serviços antigos no Render não suspensos (core-v1, cms, dashboard, landing, robo-global-api web);
-  webhook Hotmart ainda aponta para o core-v1 → mudar para `https://api.roboglobal.com.br/webhooks/hotmart`.
+  só o dono decide. O webhook "Robo Global AI" da Hotmart ainda aponta para serviço antigo (deixado).
 
 ## Integrações e configurações (sem segredos)
 - Render: `robo-global-api-v2` (srv-d4q9s2chg0os738617o0, api.roboglobal.com.br) e
-  `robo-global-frontend` (srv-d5o47smmcj7s73ajdqi0, www.roboglobal.com.br); deploy do `main`.
-- Supabase: projeto `lnftqpxrnuushzkuuete` (tabelas `rg_*`, ex.: rg_ofertas, rg_cliques,
-  rg_inscricoes, rg_feedback, rg_config com `problemas_escolhas`, `catalogo_ia`).
+  `robo-global-frontend` (srv-d5o47smmcj7s73ajdqi0, www.roboglobal.com.br); deploy automático do `main`.
+- Supabase: projeto `lnftqpxrnuushzkuuete` (tabelas `rg_*`: rg_ofertas, rg_cliques, rg_conversoes,
+  rg_conversao_eventos, rg_inscricoes, rg_feedback, rg_config com `problemas_escolhas`).
 - Variáveis no Render (só nomes): ADMIN_TOKENS, DATABASE_URL, ANTHROPIC_API_KEY, HOTMART_HOTTOK,
-  EDUZZ_WEBHOOK_*, MONETIZZE_WEBHOOK_*, ADMITAD_*, AWIN_*. Configs de código: AMAZON_TAG (padrão
-  roboglobal-20), LOJAS_CONFIAVEIS (vazio), IMPORTAR_CATALOGOS=0, PROBLEMAS_AUTOMATICO=0,
-  IA_TETO_TESTE_USD=5, IA_FRACAO_COMISSAO=0.10.
-- Hotmart: conta já existente (iniciais "CI"), usada por decisão do dono.
-- Afiliados: Amazon Associados `roboglobal-20` (dados fiscais PF concluídos); Mercado Livre
-  etiqueta `naan132272` (identidade validada; comissões no Mercado Pago da conta Anderson).
+  EDUZZ_WEBHOOK_*, MONETIZZE_WEBHOOK_*, ADMITAD_*, AWIN_*. Código: AMAZON_TAG=roboglobal-20,
+  IMPORTAR_CATALOGOS=0, PROBLEMAS_AUTOMATICO=0, IA_TETO_TESTE_USD=5, IA_FRACAO_COMISSAO=0.10.
+- Afiliados: Amazon `roboglobal-20`; Mercado Livre usuário/etiqueta NAAN132272 (`naan132272`,
+  ferramenta 15121216); Hotmart conta "CI".
+- Ambiente da sessão na nuvem ("robo-global"): rede liberada para Render, roboglobal, Awin, Hotmart,
+  Mercado Livre (lista/www/developers) e drive.google.com; chave do Render injetada pelo proxy.
 
 ## Repositórios
 - `cremeni25/robo-global-human-dashboard`: único repositório ativo (api + web + docs).
-- Legado: `cremeni25/robo` (branch `rebuild/core-v1`, serviço core-v1) — não usado no site atual.
+- Legado, sem uso no site atual: `cremeni25/robo` (core-v1), `robo-global`, `robo-global-api`,
+  `robo-global-dashboard` (redirect antigo do Natflix), `robo-global-frontend`, `robo-global-landing`
+  (landing antiga do Natflix).
