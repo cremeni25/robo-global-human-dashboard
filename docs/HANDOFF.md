@@ -11,6 +11,11 @@
   Gerador tem prioridade quando existe.
 - Rastreio de cliques por canal (`/r/{id}` + utm_*), painel `/admin` (acesso lembrado no aparelho):
   Geral, Divulgação (links por canal), Páginas de problema, Público (inscritos e feedback), Custo IA.
+- **Cursos e e-books da Hotmart** (01/12/2026): seção "Para aprender mais" nas páginas, em
+  `api/app/curadoria_digital.py`. São 4 afiliações confirmadas: Primeiros Nados (natacao-basico),
+  Guia da maratona aquática (aguas-abertas), Os segredos do corredor de sucesso e Corrida de rua
+  (corrida-triathlon). A saída passa por `/r/{id}` com `sck=<id do clique>`, que volta no webhook.
+  Natflix Fitness também está afiliado, mas fica fora do site (fora do nicho).
 - Achados da semana (WhatsApp/e-mail com consentimento LGPD) + `/cancelar`; "Isso te ajudou?".
 - Página Sobre com Cremeni e AGP Intelligence; rodapé "Uma iniciativa Cremeni" + aviso Amazon.
 - Ícone próprio, manifesto, prévia de compartilhamento. 44 testes passando (SQLite e PostgreSQL).
@@ -22,17 +27,16 @@
   colocar em `LINKS_ML` (chave = `busca`).
 - **API do Mercado Livre (preço/foto/frete)**: bloqueada — DevCenter diz "No tenés permiso para crear
   aplicaciones". Dono vai pedir liberação à OpenPlatform (texto já fornecido).
-- **Produtos digitais (Hotmart/Eduzz/Monetizze)**: dono quer escolha 100% automática. Em 27/11/2026
-  o dono instalou o Claude in Chrome (extensão, painel lateral) e está rodando lá um roteiro pronto:
-  buscar no Mercado de Afiliados da Hotmart (natação, triathlon, corrida, endurance, psicologia do
-  esporte), até 8 produtos com nota ≥ 4, autor com credencial, sem promessa milagrosa; afiliar-se e
-  devolver tabela (nome, autor, ID, preço, comissão, status, hotlink). Ao receber a tabela: cadastrar
-  no site e mapear postback. A sessão na nuvem não alcança o Chrome do dono (sem Remote Control).
-  Conta Hotmart: a já existente (iniciais "CI"), que já promove afiliados — decisão do dono. Eduzz/Monetizze: ligar o postback quando houver 1º produto afiliado
-  (mapear pelo evento de teste real; Hotmart já integrado).
+- **Hotmart**: hotlinks da conta "CI" lidos dos prints do dono; o destino de cada um foi conferido
+  (Corrida de rua = `O108699514X`, por eliminação, porque a página `*.hotmart.host` não abriu daqui).
+  Falta apontar o webhook da Hotmart para `https://api.roboglobal.com.br/webhooks/hotmart`
+  (hoje ele vai para o core-v1). Eduzz/Monetizze: ligar o postback quando houver o 1º produto.
+- Rede da sessão: liberados go.hotmart.com, hotmart.com, pay.hotmart.com, lista/www.mercadolivre.com.br
+  e drive.google.com. O ML responde a robôs com uma verificação de conta, então os links automáticos
+  não podem ser abertos daqui.
 
 ## Próximos passos (prioridade)
-0. Receber a tabela de afiliações da Hotmart (Claude in Chrome) e cadastrar os produtos no site.
+0. Publicar (merge no `main`) e apontar o webhook da Hotmart para a API nova.
 1. Publicar os links automáticos do ML (merge no `main`) e conferir os cliques no painel de afiliados do ML.
 2. Roteiro semanal da social media focado em natação/triathlon (links com utm por canal; "#publi").
 3. Produtos digitais de natação/triathlon/psicologia do esporte (afiliação + postbacks Eduzz/Monetizze).

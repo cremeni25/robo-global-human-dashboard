@@ -265,6 +265,8 @@ def aplicar(db: Session, s: Settings) -> dict[str, int]:
         if ext not in usados:
             o.active = False
     criadas += _aplicar_mercadolivre(db)
+    from .curadoria_digital import aplicar as aplicar_digitais
+    criadas += aplicar_digitais(db)
     row = db.get(Configuracao, "problemas_escolhas")
     valor = dict(row.value) if row and isinstance(row.value, dict) else {}
     valor.update(fixas)
