@@ -60,7 +60,7 @@
 - **E-mail "ROBÔ GLOBAL B1 Core Smoke: All jobs have failed" (repo legado `cremeni25/robo`)**: o teste
   agendado (a cada 6 h) checava rotas do antigo B1/Core e falhava desde 09/11/2026; o site estava normal.
   Em 21/12/2026 o teste foi reescrito para checar o site atual (health, catálogo, `/r`, `/`, `/cursos`,
-  `/sobre`) — PR cremeni25/robo#24 (passa localmente; falta o merge).
+  `/sobre`) — PR cremeni25/robo#24 (merge feito em 21/12/2026).
 - Comissão dos links automáticos do ML não confirmada: o ML mostra verificação de conta a robôs.
 - Páginas `*.hotmart.host` (Valdir, Corrida de rua) não abrem daqui. `O108699514X` = Corrida de rua
   por eliminação; descrições desses dois são genéricas.
